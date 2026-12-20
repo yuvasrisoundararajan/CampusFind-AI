@@ -1,0 +1,10 @@
+# Private keys and secrets
+secret.key
+data/secret.key
+
+# Local database and uploaded files
+data/campusfind.db.json
+data/uploads/
+
+# Temporary files
+*.log

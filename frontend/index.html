@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusFind AI – Smart Lost &amp; Found</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" data-route="home">
+        <span class="brand-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+            <path d="M11 8v6"></path>
+            <path d="M8 11h6"></path>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>CampusFind <span class="brand-ai">AI</span></strong>
+          <small>Smart Lost &amp; Found</small>
+        </span>
+      </a>
+
+      <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle navigation" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav id="main-nav" class="nav-links" aria-label="Main Navigation">
+        <a href="#home" class="nav-link active" data-route="home">Home</a>
+        <a href="#browse" class="nav-link" data-route="browse">Browse Items</a>
+        <a href="#report-lost" class="nav-link" data-route="report-lost">Report Lost</a>
+        <a href="#report-found" class="nav-link" data-route="report-found">Report Found</a>
+        <a href="#ai-matcher" class="nav-link" data-route="ai-matcher">AI Matcher</a>
+        <a href="#student" class="nav-link" data-route="student">
+          Dashboard
+          <span id="nav-notif-badge" class="nav-badge hidden">0</span>
+        </a>
+        <a href="#admin" id="nav-admin-link" class="nav-link hidden" data-route="admin">Admin Panel</a>
+        <a href="#office" class="nav-link" data-route="office">Campus Office</a>
+      </nav>
+
+      <div id="nav-auth-area" class="nav-auth">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </header>
+
+  <main id="app-main" class="app-main">
+    <!-- ==================== HOME VIEW ==================== -->
+    <section id="view-home" class="view active">
+      <div class="hero-section">
+        <div class="container hero-grid">
+          <div class="hero-content fade-in-up">
+            <div class="hero-pill">
+              <span class="pulse-dot"></span>
+              AI-Powered Campus Recovery System
+            </div>
+            <h1>CampusFind <span class="text-gradient">AI</span></h1>
+            <p class="hero-tagline">"Lost Something? Let's Find It!"</p>
+            <p class="hero-desc">
+              Skip manual visits to the staff room or college office. Report misplaced or found belongings
+              digitally in under a minute, and let our AI text-similarity engine automatically connect
+              matching lost and found reports across campus.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary btn-lg" data-nav="report-lost">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="8" x2="12" y2="12"></line>
+                  <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                Report Lost Item
+              </button>
+              <button class="btn btn-outline-primary btn-lg" data-nav="report-found">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                  <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+                Report Found Item
+              </button>
+            </div>
+            <div class="hero-quick-links">
+              <button class="link-btn" data-nav="ai-matcher">Try AI Similarity Matcher &rarr;</button>
+              <button class="link-btn" data-nav="browse">Browse All Campus Reports &rarr;</button>
+            </div>
+          </div>
+
+          <div class="hero-visual fade-in-up">
+            <div class="ai-demo-card">
+              <div class="ai-demo-header">
+                <span class="badge badge-ai">AI Smart Match Demo</span>
+                <span class="match-score-pill">92% Match</span>
+              </div>
+              <div class="ai-pair-preview">
+                <div class="mini-report lost">
+                  <span class="mini-tag lost">LOST</span>
+                  <strong>Black Water Bottle</strong>
+                  <p>"I lost my black water bottle near the library."</p>
+                  <small>Near Central Library</small>
+                </div>
+                <div class="ai-connector">
+                  <span class="ai-spark">AI</span>
+                </div>
+                <div class="mini-report found">
+                  <span class="mini-tag found">FOUND</span>
+                  <strong>Black Bottle</strong>
+                  <p>"Black bottle discovered outside the library."</p>
+                  <small>Outside Central Library</small>
+                </div>
+              </div>
+              <div class="ai-demo-footer">
+                <span class="notif-alert-chip">Possible Match Found! Notification Sent</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Statistics -->
+      <section class="stats-strip">
+        <div class="container">
+          <div class="stats-grid" id="home-stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon blue">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+              </div>
+              <div>
+                <div class="stat-value" id="stat-total-lost">0</div>
+                <div class="stat-label">Total Lost Items</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon teal">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+              </div>
+              <div>
+                <div class="stat-value" id="stat-total-found">0</div>
+                <div class="stat-label">Total Found Items</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon indigo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+              </div>
+              <div>
+                <div class="stat-value" id="stat-matches">0</div>
+                <div class="stat-label">AI Successful Matches</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon green">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              </div>
+              <div>
+                <div class="stat-value" id="stat-returned">0</div>
+                <div class="stat-label">Items Returned</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header center">
+            <h2>How CampusFind AI Works</h2>
+            <p>Three simple steps from losing an item to getting it back safely</p>
+          </div>
+          <div class="steps-grid">
+            <div class="step-card">
+              <div class="step-num">1</div>
+              <h3>Submit Digital Report</h3>
+              <p>Log a lost or found item with its category, campus location, description, and optional photo—no paperwork needed.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-num">2</div>
+              <h3>AI Smart Text Matching</h3>
+              <p>Our NLP engine compares names, descriptions, synonyms, categories, and locations to detect matches automatically.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-num">3</div>
+              <h3>Verify &amp; Collect</h3>
+              <p>Receive a "Possible Match Found!" alert in your dashboard and collect your item from the Campus Lost &amp; Found Office.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recently Reported Lost & Found Items -->
+      <section class="section section-alt">
+        <div class="container">
+          <div class="section-header row">
+            <div>
+              <h2>Recently Reported Items</h2>
+              <p>Latest lost and found reports verified across campus</p>
+            </div>
+            <button class="btn btn-secondary" data-nav="browse">View All Items</button>
+          </div>
+
+          <div class="recent-columns">
+            <div>
+              <h3 class="column-heading lost">
+                <span class="dot red"></span> Recent Lost Reports
+              </h3>
+              <div id="home-recent-lost" class="cards-stack"></div>
+            </div>
+            <div>
+              <h3 class="column-heading found">
+                <span class="dot green"></span> Recent Found Reports
+              </h3>
+              <div id="home-recent-found" class="cards-stack"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- College Office Contact Banner -->
+      <section class="section">
+        <div class="container">
+          <div class="office-banner">
+            <div>
+              <span class="badge badge-blue">Campus Collection Desk</span>
+              <h2>Need to Claim or Hand Over an Item?</h2>
+              <p>
+                Visit the <strong>Student Affairs &amp; Lost/Found Office</strong> at
+                <strong>Admin Block, Ground Floor, Room 102</strong> (Mon–Sat, 9:00 AM – 5:30 PM)
+                with your College ID card, or send a pickup request online.
+              </p>
+            </div>
+            <div class="office-banner-actions">
+              <button class="btn btn-primary" data-nav="office">Contact Campus Office</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== BROWSE ITEMS VIEW ==================== -->
+    <section id="view-browse" class="view hidden">
+      <div class="container section">
+        <div class="section-header row">
+          <div>
+            <h1>Browse Lost &amp; Found Items</h1>
+            <p>Search by keyword, campus location, category, or item status</p>
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-primary btn-sm" data-nav="report-lost">+ Report Lost</button>
+            <button class="btn btn-secondary btn-sm" data-nav="report-found">+ Report Found</button>
+          </div>
+        </div>
+
+        <div class="filter-panel card">
+          <div class="filter-top">
+            <div class="search-box">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+              <input type="text" id="browse-search" placeholder="Search items (e.g. black water bottle, library, AirPods, ID card)..." />
+            </div>
+            <div class="type-tabs" id="browse-type-tabs">
+              <button class="filter-pill active" data-type="">All</button>
+              <button class="filter-pill" data-type="lost">Lost</button>
+              <button class="filter-pill" data-type="found">Found</button>
+            </div>
+            <select id="browse-status-filter" class="form-select compact" aria-label="Filter by status">
+              <option value="All">All Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Matched">Matched</option>
+              <option value="Returned">Returned</option>
+            </select>
+          </div>
+          <div class="category-chips" id="browse-category-chips">
+            <button class="chip active" data-cat="All">All Categories</button>
+            <button class="chip" data-cat="Electronics">Electronics</button>
+            <button class="chip" data-cat="ID Cards">ID Cards</button>
+            <button class="chip" data-cat="Books">Books</button>
+            <button class="chip" data-cat="Bags">Bags</button>
+            <button class="chip" data-cat="Accessories">Accessories</button>
+            <button class="chip" data-cat="Other">Other</button>
+          </div>
+        </div>
+
+        <div id="browse-results-meta" class="results-meta"></div>
+        <div id="browse-grid" class="items-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== REPORT LOST VIEW ==================== -->
+    <section id="view-report-lost" class="view hidden">
+      <div class="container section narrow">
+        <div class="section-header">
+          <span class="badge badge-lost">Lost Item Report</span>
+          <h1>Report a Lost Item</h1>
+          <p>Provide clear details so our AI matching engine can scan found reports for you.</p>
+        </div>
+
+        <div id="lost-auth-banner" class="auth-required-banner hidden">
+          <div>
+            <strong>Sign in required to submit a report</strong>
+            <p>Sign in with your student account (or use the one-click demo student login) so you can track matches and receive notifications.</p>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="app.openAuthModal('login')">Sign In / Demo Login</button>
+        </div>
+
+        <form id="form-report-lost" class="card form-card" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="lost-title">Item Name <span class="req">*</span></label>
+              <input type="text" id="lost-title" required maxlength="100" placeholder="e.g., Black Water Bottle" />
+            </div>
+
+            <div class="form-group">
+              <label for="lost-category">Item Category <span class="req">*</span></label>
+              <select id="lost-category" required>
+                <option value="">Select a category...</option>
+                <option value="Electronics">Electronics</option>
+                <option value="ID Cards">ID Cards</option>
+                <option value="Books">Books</option>
+                <option value="Bags">Bags</option>
+                <option value="Accessories">Accessories</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group full">
+              <label for="lost-description">Item Description <span class="req">*</span></label>
+              <textarea id="lost-description" rows="3" required maxlength="1000" placeholder="Include color, brand, size, stickers, or identifying marks (e.g., I lost my black water bottle near the library. Matte finish with silver cap.)"></textarea>
+              <small class="hint">Tip: Specific keywords improve AI similarity matching accuracy.</small>
+            </div>
+
+            <div class="form-group">
+              <label for="lost-location">Last Seen Location in College <span class="req">*</span></label>
+              <input type="text" id="lost-location" required maxlength="140" placeholder="e.g., Near Central Library" />
+              <div class="quick-locs" data-target="lost-location">
+                <button type="button" class="mini-chip">Central Library</button>
+                <button type="button" class="mini-chip">Main Cafeteria</button>
+                <button type="button" class="mini-chip">Block B Hall</button>
+                <button type="button" class="mini-chip">CS Lab 3</button>
+                <button type="button" class="mini-chip">Sports Complex</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="lost-date">Date Lost <span class="req">*</span></label>
+              <input type="date" id="lost-date" required />
+            </div>
+
+            <div class="form-group full">
+              <label for="lost-image">Upload Item Image (Optional)</label>
+              <div class="upload-box" id="lost-upload-box">
+                <input type="file" id="lost-image" accept="image/png,image/jpeg,image/webp,image/gif" />
+                <div class="upload-placeholder" id="lost-upload-placeholder">
+                  <span>Click to upload PNG, JPG, or WEBP (Max 5 MB)</span>
+                </div>
+                <div class="upload-preview hidden" id="lost-upload-preview">
+                  <img id="lost-preview-img" alt="Lost item preview" />
+                  <button type="button" class="btn btn-sm btn-danger" onclick="app.clearImage('lost')">Remove</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-divider full"><span>Student Contact Information</span></div>
+
+            <div class="form-group">
+              <label for="lost-contact-name">Your Name <span class="req">*</span></label>
+              <input type="text" id="lost-contact-name" required maxlength="80" placeholder="Full Name" />
+            </div>
+
+            <div class="form-group">
+              <label for="lost-contact-email">College Email <span class="req">*</span></label>
+              <input type="email" id="lost-contact-email" required maxlength="120" placeholder="you@campus.edu" />
+            </div>
+
+            <div class="form-group full">
+              <label for="lost-contact-phone">Phone Number (Optional)</label>
+              <input type="tel" id="lost-contact-phone" maxlength="30" placeholder="+91 98765 43210" />
+            </div>
+          </div>
+
+          <div class="form-footer">
+            <button type="submit" id="lost-submit-btn" class="btn btn-primary btn-lg">Submit Report</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== REPORT FOUND VIEW ==================== -->
+    <section id="view-report-found" class="view hidden">
+      <div class="container section narrow">
+        <div class="section-header">
+          <span class="badge badge-found">Found Item Report</span>
+          <h1>Report a Found Item</h1>
+          <p>Thank you for helping a fellow student! Our AI will automatically check if someone lost this item.</p>
+        </div>
+
+        <div id="found-auth-banner" class="auth-required-banner hidden">
+          <div>
+            <strong>Sign in required to submit a report</strong>
+            <p>Sign in with your student account (or use the one-click demo student login) to log found items.</p>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="app.openAuthModal('login')">Sign In / Demo Login</button>
+        </div>
+
+        <form id="form-report-found" class="card form-card" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="found-title">Item Name <span class="req">*</span></label>
+              <input type="text" id="found-title" required maxlength="100" placeholder="e.g., Black Bottle" />
+            </div>
+
+            <div class="form-group">
+              <label for="found-category">Item Category <span class="req">*</span></label>
+              <select id="found-category" required>
+                <option value="">Select a category...</option>
+                <option value="Electronics">Electronics</option>
+                <option value="ID Cards">ID Cards</option>
+                <option value="Books">Books</option>
+                <option value="Bags">Bags</option>
+                <option value="Accessories">Accessories</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group full">
+              <label for="found-description">Item Description <span class="req">*</span></label>
+              <textarea id="found-description" rows="3" required maxlength="1000" placeholder="Describe the item you found (e.g., Black bottle discovered outside the library. Matte flask with silver lid.)"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="found-location">Found Location <span class="req">*</span></label>
+              <input type="text" id="found-location" required maxlength="140" placeholder="e.g., Outside Central Library" />
+              <div class="quick-locs" data-target="found-location">
+                <button type="button" class="mini-chip">Outside Library</button>
+                <button type="button" class="mini-chip">Main Cafeteria</button>
+                <button type="button" class="mini-chip">Block B Hall</button>
+                <button type="button" class="mini-chip">Sports Complex</button>
+                <button type="button" class="mini-chip">Hostel Gate</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="found-date">Date Found <span class="req">*</span></label>
+              <input type="date" id="found-date" required />
+            </div>
+
+            <div class="form-group full">
+              <label for="found-image">Upload Item Image (Optional)</label>
+              <div class="upload-box" id="found-upload-box">
+                <input type="file" id="found-image" accept="image/png,image/jpeg,image/webp,image/gif" />
+                <div class="upload-placeholder" id="found-upload-placeholder">
+                  <span>Click to upload PNG, JPG, or WEBP (Max 5 MB)</span>
+                </div>
+                <div class="upload-preview hidden" id="found-upload-preview">
+                  <img id="found-preview-img" alt="Found item preview" />
+                  <button type="button" class="btn btn-sm btn-danger" onclick="app.clearImage('found')">Remove</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-divider full"><span>Finder Contact Information</span></div>
+
+            <div class="form-group">
+              <label for="found-contact-name">Your Name <span class="req">*</span></label>
+              <input type="text" id="found-contact-name" required maxlength="80" placeholder="Full Name" />
+            </div>
+
+            <div class="form-group">
+              <label for="found-contact-email">Contact Email <span class="req">*</span></label>
+              <input type="email" id="found-contact-email" required maxlength="120" placeholder="you@campus.edu" />
+            </div>
+
+            <div class="form-group full">
+              <label for="found-contact-phone">Phone Number (Optional)</label>
+              <input type="tel" id="found-contact-phone" maxlength="30" placeholder="+91 98765 43210" />
+            </div>
+          </div>
+
+          <div class="form-footer">
+            <button type="submit" id="found-submit-btn" class="btn btn-primary btn-lg">Submit Report</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== AI SMART MATCHING LAB VIEW ==================== -->
+    <section id="view-ai-matcher" class="view hidden">
+      <div class="container section">
+        <div class="section-header row">
+          <div>
+            <span class="badge badge-ai">AI Smart Matching System</span>
+            <h1>Live AI Text-Similarity Engine</h1>
+            <p>Test how CampusFind AI compares lost and found reports across item names, descriptions, categories, and locations.</p>
+          </div>
+          <div class="preset-pills">
+            <button class="btn btn-secondary btn-sm" onclick="aiPreview.loadPreset('bottle')">Example: Water Bottle</button>
+            <button class="btn btn-secondary btn-sm" onclick="aiPreview.loadPreset('airpods')">Example: AirPods Case</button>
+            <button class="btn btn-secondary btn-sm" onclick="aiPreview.loadPreset('mismatch')">Example: Non-Match</button>
+          </div>
+        </div>
+
+        <div class="ai-lab-grid">
+          <div class="card">
+            <h3 class="column-heading lost"><span class="dot red"></span> Lost Report Input</h3>
+            <div class="form-group">
+              <label for="ai-lost-title">Item Name</label>
+              <input type="text" id="ai-lost-title" value="Black Water Bottle" />
+            </div>
+            <div class="form-group">
+              <label for="ai-lost-cat">Category</label>
+              <select id="ai-lost-cat">
+                <option value="Accessories" selected>Accessories</option>
+                <option value="Electronics">Electronics</option>
+                <option value="ID Cards">ID Cards</option>
+                <option value="Books">Books</option>
+                <option value="Bags">Bags</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="ai-lost-loc">Last Seen Location</label>
+              <input type="text" id="ai-lost-loc" value="Near Central Library" />
+            </div>
+            <div class="form-group">
+              <label for="ai-lost-desc">Description</label>
+              <textarea id="ai-lost-desc" rows="3">I lost my black water bottle near the library.</textarea>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="column-heading found"><span class="dot green"></span> Found Report Input</h3>
+            <div class="form-group">
+              <label for="ai-found-title">Item Name</label>
+              <input type="text" id="ai-found-title" value="Black Bottle" />
+            </div>
+            <div class="form-group">
+              <label for="ai-found-cat">Category</label>
+              <select id="ai-found-cat">
+                <option value="Accessories" selected>Accessories</option>
+                <option value="Electronics">Electronics</option>
+                <option value="ID Cards">ID Cards</option>
+                <option value="Books">Books</option>
+                <option value="Bags">Bags</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="ai-found-loc">Found Location</label>
+              <input type="text" id="ai-found-loc" value="Outside Central Library" />
+            </div>
+            <div class="form-group">
+              <label for="ai-found-desc">Description</label>
+              <textarea id="ai-found-desc" rows="3">Black bottle discovered outside the library.</textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="ai-run-bar">
+          <button id="ai-compare-btn" class="btn btn-primary btn-lg" onclick="aiPreview.runComparison()">
+            Run AI Similarity Analysis
+          </button>
+        </div>
+
+        <div id="ai-result-panel" class="card ai-result-card hidden"></div>
+
+        <div class="card architecture-note">
+          <h3>Prototype vs. Production AI Architecture</h3>
+          <p>
+            CampusFind AI separates matching behind the <code>IMatchingProvider</code> interface in
+            <code>backend/AiMatchingEngine.cs</code>:
+          </p>
+          <ul>
+            <li><strong>Active Prototype Engine (<code>PrototypeNlpMatchingProvider</code>):</strong> Runs 100% locally with zero external API keys using stopword removal, stemming, college-domain synonym expansion (e.g., <em>flask &harr; bottle</em>, <em>earbuds &harr; AirPods</em>, <em>near &harr; outside</em>), corpus TF-IDF cosine similarity, bigram Dice similarity, location matching, and category affinity.</li>
+            <li><strong>Production AI Integration (<code>ProductionAiEmbeddingProvider</code>):</strong> Isolated adapter ready for OpenAI/Gemini dense vector embeddings (<code>text-embedding-3-small</code> / <code>text-embedding-004</code>) when <code>CAMPUSFIND_AI_API_KEY</code> is set in the environment, with automatic fallback to the prototype engine.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STUDENT DASHBOARD VIEW ==================== -->
+    <section id="view-student" class="view hidden">
+      <div class="container section">
+        <div class="section-header row">
+          <div>
+            <h1>Student Dashboard</h1>
+            <p>Track your submitted lost &amp; found reports, AI matches, and notifications</p>
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-primary btn-sm" data-nav="report-lost">+ Report Lost</button>
+            <button class="btn btn-secondary btn-sm" data-nav="report-found">+ Report Found</button>
+          </div>
+        </div>
+
+        <div id="student-guest-gate" class="card empty-state hidden">
+          <h3>Sign in to view your Student Dashboard</h3>
+          <p>Access your submitted reports, track statuses (Pending, Matched, Returned), and view "Possible Match Found!" alerts.</p>
+          <button class="btn btn-primary" onclick="app.openAuthModal('login')">Sign In / Demo Student Login</button>
+        </div>
+
+        <div id="student-dashboard-content" class="hidden">
+          <div class="stats-grid compact" id="student-stats-grid"></div>
+
+          <div class="dashboard-split">
+            <div class="card">
+              <div class="card-header-row">
+                <h3>Notifications</h3>
+                <button class="btn btn-xs btn-secondary" onclick="app.markAllNotificationsRead()">Mark All Read</button>
+              </div>
+              <div id="student-notifications-list" class="notifications-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header-row">
+                <h3>AI Possible Matches</h3>
+                <span class="badge badge-ai">Smart Match</span>
+              </div>
+              <div id="student-matches-list" class="matches-list"></div>
+            </div>
+          </div>
+
+          <div class="dashboard-reports-grid">
+            <div class="card">
+              <div class="card-header-row">
+                <h3>My Lost Reports</h3>
+              </div>
+              <div id="student-lost-list" class="report-rows"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header-row">
+                <h3>My Found Reports</h3>
+              </div>
+              <div id="student-found-list" class="report-rows"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ADMIN DASHBOARD VIEW ==================== -->
+    <section id="view-admin" class="view hidden">
+      <div class="container section">
+        <div class="section-header row">
+          <div>
+            <span class="badge badge-admin">Authorized College Staff Only</span>
+            <h1>Admin Control Dashboard</h1>
+            <p>Review reports, approve or reject submissions, manage AI matches, and update return statuses</p>
+          </div>
+          <button id="admin-rescan-btn" class="btn btn-primary hidden" onclick="app.adminRescanAi()">Run AI Match Re-Scan</button>
+        </div>
+
+        <div id="admin-access-denied" class="card empty-state hidden">
+          <h3>403 – Restricted to Authorized College Staff</h3>
+          <p>Students cannot access administrative moderation or system-wide management features.</p>
+          <button class="btn btn-secondary" data-nav="home">Return to Homepage</button>
+        </div>
+
+        <div id="admin-dashboard-content" class="hidden">
+          <div class="stats-grid" id="admin-stats-grid"></div>
+
+          <div class="admin-tabs" id="admin-tabs">
+            <button class="tab-btn active" data-tab="reports">All Reports &amp; Review</button>
+            <button class="tab-btn" data-tab="matches">Manage AI Matches</button>
+            <button class="tab-btn" data-tab="inquiries">Office Pickup Inquiries</button>
+          </div>
+
+          <div id="admin-tab-reports" class="card admin-panel-card">
+            <div class="admin-filter-row">
+              <select id="admin-mod-filter" class="form-select compact">
+                <option value="All">All Moderation States</option>
+                <option value="PendingReview">Pending Review</option>
+                <option value="Approved">Approved</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+              <select id="admin-type-filter" class="form-select compact">
+                <option value="All">All Types</option>
+                <option value="lost">Lost Only</option>
+                <option value="found">Found Only</option>
+              </select>
+            </div>
+            <div id="admin-reports-table" class="table-wrap"></div>
+          </div>
+
+          <div id="admin-tab-matches" class="card admin-panel-card hidden">
+            <div id="admin-matches-list" class="matches-list"></div>
+          </div>
+
+          <div id="admin-tab-inquiries" class="card admin-panel-card hidden">
+            <div id="admin-inquiries-list" class="table-wrap"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CAMPUS OFFICE VIEW ==================== -->
+    <section id="view-office" class="view hidden">
+      <div class="container section">
+        <div class="section-header">
+          <span class="badge badge-blue">Campus Support</span>
+          <h1>College Lost &amp; Found Office</h1>
+          <p>Visit the desk in person for verified item collection or send an online inquiry below.</p>
+        </div>
+
+        <div class="office-grid">
+          <div class="card office-info-card">
+            <h3>Collection Desk Details</h3>
+            <ul class="office-details-list">
+              <li><strong>Office Name:</strong> Student Affairs &amp; Lost/Found Office</li>
+              <li><strong>Location:</strong> Admin Block, Ground Floor, Room 102 (Next to Main Reception)</li>
+              <li><strong>Working Hours:</strong> Monday – Saturday, 9:00 AM – 5:30 PM</li>
+              <li><strong>Helpline:</strong> +91 98000 10001 (Ext. 402)</li>
+              <li><strong>Email:</strong> lostandfound@campus.edu</li>
+            </ul>
+            <div class="info-callout">
+              <strong>What to bring for collection:</strong>
+              <p>Please bring your College Student ID card and your CampusFind AI Report/Match ID to verify ownership before collecting any item.</p>
+            </div>
+          </div>
+
+          <form id="form-office-inquiry" class="card form-card" novalidate>
+            <h3>Schedule Pickup or Message Office</h3>
+            <div class="form-group">
+              <label for="inq-name">Full Name <span class="req">*</span></label>
+              <input type="text" id="inq-name" required placeholder="Your Name" />
+            </div>
+            <div class="form-group">
+              <label for="inq-email">College Email <span class="req">*</span></label>
+              <input type="email" id="inq-email" required placeholder="you@campus.edu" />
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="inq-report-id">Report ID (Optional)</label>
+                <input type="text" id="inq-report-id" placeholder="e.g., rep_lost_1" />
+              </div>
+              <div class="form-group">
+                <label for="inq-pickup-time">Preferred Pickup Time</label>
+                <input type="text" id="inq-pickup-time" placeholder="e.g., Tomorrow 2:30 PM" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="inq-subject">Subject</label>
+              <input type="text" id="inq-subject" placeholder="Item Collection Request" />
+            </div>
+            <div class="form-group">
+              <label for="inq-message">Message <span class="req">*</span></label>
+              <textarea id="inq-message" rows="3" required placeholder="Mention the item you are claiming or any verification details..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Send Message to Campus Office</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>CampusFind AI – Smart Lost &amp; Found</strong>
+        <p>Digital Lost &amp; Found Portal with AI Text-Similarity Matching</p>
+      </div>
+      <div class="footer-links">
+        <a href="#home" data-route="home">Home</a>
+        <a href="#browse" data-route="browse">Browse</a>
+        <a href="#ai-matcher" data-route="ai-matcher">AI Matcher</a>
+        <a href="#office" data-route="office">Campus Office</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- Auth Modal -->
+  <div id="auth-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-card">
+      <button class="modal-close" onclick="app.closeModal('auth-modal')" aria-label="Close">&times;</button>
+      <div class="auth-tabs">
+        <button id="auth-tab-login" class="tab-btn active" onclick="app.switchAuthTab('login')">Sign In</button>
+        <button id="auth-tab-register" class="tab-btn" onclick="app.switchAuthTab('register')">Student Register</button>
+      </div>
+
+      <form id="form-login" class="auth-form">
+        <h2 id="auth-modal-title">Welcome Back</h2>
+        <div class="form-group">
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" required placeholder="aarav@campus.edu" />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" required placeholder="Enter password" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+
+        <div class="demo-login-box">
+          <span>Quick Demo Accounts:</span>
+          <div class="demo-btn-row">
+            <button type="button" class="btn btn-sm btn-secondary" onclick="app.demoLogin('student')">Student Demo (Aarav)</button>
+            <button type="button" class="btn btn-sm btn-secondary" onclick="app.demoLogin('admin')">Admin Staff Demo</button>
+          </div>
+        </div>
+      </form>
+
+      <form id="form-register" class="auth-form hidden">
+        <h2>Create Student Account</h2>
+        <div class="form-group">
+          <label for="reg-name">Full Name *</label>
+          <input type="text" id="reg-name" required placeholder="e.g., Ananya Verma" />
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="reg-student-id">Student Roll / ID *</label>
+            <input type="text" id="reg-student-id" required placeholder="e.g., CS2025-042" />
+          </div>
+          <div class="form-group">
+            <label for="reg-dept">Department</label>
+            <input type="text" id="reg-dept" placeholder="e.g., Computer Science" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="reg-email">College Email *</label>
+          <input type="email" id="reg-email" required placeholder="ananya@campus.edu" />
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="reg-phone">Phone</label>
+            <input type="tel" id="reg-phone" placeholder="+91 98..." />
+          </div>
+          <div class="form-group">
+            <label for="reg-password">Password (min 6 chars) *</label>
+            <input type="password" id="reg-password" required minlength="6" placeholder="Create password" />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Create Student Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Item Detail / Confirmation Modal -->
+  <div id="detail-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-lg">
+      <button class="modal-close" onclick="app.closeModal('detail-modal')" aria-label="Close">&times;</button>
+      <div id="detail-modal-body"></div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ai-preview.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
