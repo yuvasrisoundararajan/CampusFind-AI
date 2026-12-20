@@ -8,3 +8,6 @@ data/uploads/
 
 # Temporary files
 *.log
+*.log
+cloud-backend/bin/
+cloud-backend/obj/
