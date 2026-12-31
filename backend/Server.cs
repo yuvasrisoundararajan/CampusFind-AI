@@ -58,7 +58,7 @@ namespace CampusFind
             SecurityHelper.InitializeSecret(dataDir);
             _db = new DatabaseStore(dataDir);
 
-            var listener = new TcpListener(IPAddress.Loopback, port);
+            var listener = new TcpListener(IPAddress.Any, port);
             listener.Start();
 
             Console.WriteLine(string.Format("CampusFind AI server running at http://localhost:{0}/", port));
@@ -233,8 +233,7 @@ namespace CampusFind
                 });
                 return;
             }
-
-            if (path == "/api/stats" && method == "GET")
+if (path == "/api/stats" && method == "GET")
             {
                 HandleGetStats(stream);
                 return;
